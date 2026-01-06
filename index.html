@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giorgio Underground - Rhythm Game</title>
+    <meta name="theme-color" content="#1a0033">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Start Screen -->
+        <div id="startScreen" class="screen active">
+            <h1>Giorgio Underground</h1>
+            <div class="stats">
+                <div class="stat">
+                    <span class="label">Total Fans:</span>
+                    <span id="totalFans">0</span>
+                </div>
+                <div class="stat">
+                    <span class="label">Level:</span>
+                    <span id="playerLevel">1</span>
+                </div>
+            </div>
+            <div class="volume-control" style="margin-bottom:20px;">
+                <label for="volumeSlider" style="display:block; margin-bottom:8px; opacity:0.9;">Volume</label>
+                <input type="range" id="volumeSlider" min="0" max="100" value="100" step="1">
+                <span id="volumeValue" style="margin-left:10px; opacity:0.9;">100</span>%
+            </div>
+            <div class="song-list" id="songList"></div>
+            <button id="calibrateBtn" class="secondary-btn">Calibrate Audio</button>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="gameScreen" class="screen">
+            <div class="game-ui">
+                <div class="top-bar">
+                    <div class="score-display">
+                        <span class="label">Score:</span>
+                        <span id="currentScore">0</span>
+                    </div>
+                    <div class="combo-display">
+                        <span class="label">Combo:</span>
+                        <span id="currentCombo">0</span>
+                    </div>
+                    <div class="accuracy-display">
+                        <span id="hitFeedback"></span>
+                    </div>
+                </div>
+            </div>
+            <canvas id="gameCanvas"></canvas>
+            <button id="pauseBtn" class="pause-btn">❚❚</button>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultsScreen" class="screen">
+            <h2>Performance Results</h2>
+            <div class="results-container">
+                <div class="result-item">
+                    <span class="label">Final Score:</span>
+                    <span id="finalScore">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="label">Max Combo:</span>
+                    <span id="finalCombo">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="label">Accuracy:</span>
+                    <span id="finalAccuracy">0%</span>
+                </div>
+                <div class="result-item">
+                    <span class="label">Perfect:</span>
+                    <span id="finalPerfect">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="label">Good:</span>
+                    <span id="finalGood">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="label">Bad:</span>
+                    <span id="finalBad">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="label">Missed:</span>
+                    <span id="finalMiss">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="label">Fans Earned:</span>
+                    <span id="fansEarned">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="label">Grade:</span>
+                    <span id="grade" class="grade">-</span>
+                </div>
+            </div>
+            <button id="backToMenuBtn" class="primary-btn">Back to Menu</button>
+        </div>
+
+        <!-- Calibration Screen -->
+        <div id="calibrationScreen" class="screen">
+            <h2>Audio Calibration</h2>
+            <p>Adjust the audio offset to sync visual and audio perfectly</p>
+            <div class="calibration-control">
+                <label>Offset (ms):</label>
+                <input type="range" id="offsetSlider" min="-200" max="200" value="0" step="5">
+                <span id="offsetValue">0</span> ms
+            </div>
+            <button id="testCalibrationBtn" class="primary-btn">Test Calibration</button>
+            <button id="saveCalibrationBtn" class="primary-btn">Save & Return</button>
+        </div>
+
+        <!-- Loading Screen -->
+        <div id="loadingScreen" class="screen">
+            <div class="loader"></div>
+            <p id="loadingText">Loading...</p>
+        </div>
+    </div>
+
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
